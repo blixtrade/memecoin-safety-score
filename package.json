@@ -1,0 +1,48 @@
+{
+  "name": "memecoin-safety-score",
+  "version": "1.0.0",
+  "description": "One 0-99 score for whether you could sell a Solana memecoin after buying it, with the plain facts behind it: authorities, holders, bundles, dev record. Powered by memecoinapi.com.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "bin": {
+    "memecoin-safety-score": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/run.test.js"
+  },
+  "keywords": [
+    "memecoin",
+    "solana",
+    "pumpfun",
+    "pump-fun",
+    "crypto",
+    "memecoin-api",
+    "solana-api",
+    "nodejs",
+    "cli",
+    "web3",
+    "rug-check",
+    "rug-checker",
+    "rug-pull",
+    "token-safety",
+    "scam-detection",
+    "memecoin-safety",
+    "pumpfun-api",
+    "token-audit"
+  ],
+  "homepage": "https://memecoinapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blixtrade/memecoin-safety-score.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
