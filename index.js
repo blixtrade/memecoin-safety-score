@@ -7,10 +7,11 @@ export const USAGE = 'Usage: memecoin-safety-score <mint> [--json]';
 export const safety = (mint, o = {}) => call('/v1/memecoin/token/' + addr(mint, 'mint') + '/safety', o);
 
 export function view(d) {
+  const confidence = d.confidence ? '   (' + d.confidence + ' confidence)' : '';
   const out = [
     (d.symbol ? '$' + d.symbol + '  ' : '') + d.mint,
-    'Score:   ' + d.score + ' / 99   (' + d.confidence + ' confidence)',
-    'Verdict: ' + d.verdict,
+    'Score:   ' + d.score + ' / 99' + confidence,
+    'Verdict: ' + (d.verdict || '-'),
     '',
   ];
   for (const r of d.reasons || []) out.push((r.good ? '  [ok] ' : '  [!!] ') + r.fact);
