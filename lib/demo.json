@@ -1,0 +1,97 @@
+{
+  "routes": {
+    "/v1/memecoin/token/8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump/safety": "safety"
+  },
+  "args": {
+    "_": [
+      "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump"
+    ]
+  },
+  "fixtures": {
+    "safety": {
+      "mint": "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump",
+      "name": "NELSON",
+      "symbol": "NELSON",
+      "price_usd": 1.402e-05,
+      "market_cap_usd": 14005,
+      "liquidity_usd": 7108.78,
+      "volume_24h_usd": 49698.59,
+      "created_at": "2026-11-28T17:57:38.000Z",
+      "stage": "graduated",
+      "progress_pct": 100,
+      "logo": "https://cdn.dexscreener.com/cms/images/Qq8xJ5R_Ax3mOd-G?width=800&height=800&quality=95&format=auto",
+      "curve": "Hcub6Jvhba66sp7RYYUdFQixtYwoWGWfz5P4DMR2HWYH",
+      "pair": "2tRUjxHZpDRy87gNeSjxzTvk84SDnQkVcXqGzY8RatCv",
+      "dex": "pumpswap",
+      "score": 77,
+      "confidence": "normal",
+      "confidence_means": "the main facts were read; the score is the model's calibrated read plus the rule penalties below",
+      "verdict": "be careful",
+      "reasons": [
+        {
+          "fact": "Nobody can print more tokens (mint authority removed)",
+          "good": true
+        },
+        {
+          "fact": "Nobody can freeze your tokens",
+          "good": true
+        },
+        {
+          "fact": "Trades in a PumpSwap pool with $7,109 of liquidity",
+          "good": true
+        }
+      ],
+      "blind": [
+        "the whole launch block (too many transactions to read them all)"
+      ],
+      "creator": "2QWRPi4ytjCnBpu1wm3RTMa1KcAdoDYWtQkTXa8d9R31",
+      "holding": {
+        "holders": 210,
+        "top_10_pct": 25.03,
+        "creator_pct": 0,
+        "bundled_wallets": 0,
+        "next_block_wallets": 0
+      },
+      "creator_record": {
+        "launches": 0,
+        "graduated": 0,
+        "at_zero": 0,
+        "at_zero_means": "still on its curve with under 0.05 SOL in it, more than 30 minutes after launch (nobody is buying)"
+      },
+      "score_breakdown": {
+        "model_score": 80,
+        "adjustments": [
+          {
+            "fact": "This is the creator's first pump.fun coin: no record to judge them by",
+            "points": -3
+          }
+        ],
+        "note": "Score = the model's chance that you can still sell later (0-99), minus points for facts the model was not trained on: who can print or freeze tokens, who holds it, launch-block bundles, pool depth, how new the coin is."
+      },
+      "model": {
+        "predicts": "whether the coin becomes impossible to sell (the pool was emptied and the position could not be sold)",
+        "built_at": "2026-11-28T08:00:28.136Z",
+        "auc": 0.913,
+        "band": {
+          "from_pct": 0,
+          "to_pct": 20,
+          "coins": 9996,
+          "could_not_sell_pct": 3.5
+        },
+        "measured": "Of the 9,996 coins the model scored between 0 % and 20 % risk, 3.5 % could not be sold later.",
+        "without": [
+          "how much attention it got (how many people were trading it when it was judged)",
+          "what kind of coin it is (its theme, and how much of a story is behind it)",
+          "whether a source post is attached, and how often this creator attaches one"
+        ],
+        "p_unsellable": 0.195,
+        "p_unsellable_means": "the model's calibrated chance, 0.01-0.99, that this coin becomes impossible to sell"
+      },
+      "stage_means": {
+        "curve": "still in pump.fun's launch phase: buyers trade against the coin's own curve, and you sell back to it",
+        "near_graduation": "80 %+ of the launch curve is sold; the coin is about to get a real pool",
+        "graduated": "finished the launch curve and now trades in a real pool (PumpSwap)"
+      }
+    }
+  }
+}
