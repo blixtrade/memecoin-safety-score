@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { run, API } from '../index.js';
+import { run, view, API } from '../index.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'));
 const routes = {
@@ -58,4 +58,11 @@ test('a bad address fails before any request', async () => {
   calls = [];
   await assert.rejects(run({ ...cases[0].args, _: ['not-an-address', ...cases[0].args._.slice(1)] }), (e) => e.code === 'bad_address');
   assert.equal(calls.length, 0);
+});
+
+test('view omits missing confidence and defaults missing verdict without printing undefined', () => {
+  const out = view({ mint: '8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump', score: 50 });
+  assert.ok(!out.includes('undefined'), 'output must not contain undefined: ' + out);
+  assert.ok(!out.includes('confidence'), 'output must omit confidence suffix: ' + out);
+  assert.ok(out.includes('Verdict: -'), 'output must default verdict to -: ' + out);
 });
