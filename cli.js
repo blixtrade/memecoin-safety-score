@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 import { parse } from './lib/args.js';
-import { run, USAGE } from './index.js';
+import { run, USAGE, parseMinScore } from './index.js';
 import { runDemo } from './lib/demo.js';
 import { styleOutput } from './lib/format.js';
 
 const args = parse(process.argv.slice(2));
 if (args.version || args.v || args._.includes('-v')) { const { readFileSync } = await import('node:fs'); console.log(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version); process.exit(0); }
 if (args.help || args.h) {
-  console.log(USAGE + '\n\nFlags: --demo (offline sample, no key)  --json  --no-color  --key <key>\nNeeds MEMECOINAPI_KEY for live queries (https://memecoinapi.com/keys).');
+  console.log(USAGE + '\n\nFlags: --demo (offline sample, no key)  --json  --no-color  --key <key>  --min-score <0-99> (exit 2 if the score is below it)\nNeeds MEMECOINAPI_KEY for live queries (https://memecoinapi.com/keys).');
   process.exit(0);
 }
 if (args.key) process.env.MEMECOINAPI_KEY = args.key;
 try {
+  const minScore = parseMinScore(args['min-score']);
   const out = args.demo ? await runDemo(run, args) : await run(args);
+  if (minScore !== undefined && out && typeof out.data?.score === 'number' && out.data.score < minScore) process.exitCode = 2;
   if (out) {
     if (args.json) {
       console.log(JSON.stringify(out.data, null, 2));
